@@ -2,9 +2,9 @@
   "schema": 2,
   "demo": false,
   "source": "https://www.vorarlberg-luft.at/tab1O3.htm",
-  "source_time": "2026-12-10T09:00+01:00",
-  "source_time_raw": "10.12.2026 09:00",
-  "fetched_utc": "2026-12-10T08:27:03+00:00",
+  "source_time": "2026-12-10T10:00+01:00",
+  "source_time_raw": "10.12.2026 10:00",
+  "fetched_utc": "2026-12-10T09:27:04+00:00",
   "timezone": "Europe/Vienna",
   "thresholds": {
     "who_short_8h": 100,
@@ -40,10 +40,10 @@
   ],
   "summary": {
     "overall_training_status": "good",
-    "cleanest": "Wald a. Arlberg",
-    "cleanest_value": 12,
+    "cleanest": "Bludenz",
+    "cleanest_value": 7,
     "worst": "Sulzberg",
-    "worst_value": 51,
+    "worst_value": 52,
     "any_info_threshold": false,
     "eu_target_exceeded_at": []
   },
@@ -57,7 +57,7 @@
       "altitude_m_approx": 404,
       "kind": "tal",
       "region": "Rheintal",
-      "akt_1h": 17,
+      "akt_1h": 22,
       "max_1h": 32,
       "max_8h": 30,
       "prev_max_1h": 28,
@@ -74,9 +74,9 @@
         "vs_eu": -90
       },
       "trend": {
-        "dir": "down",
-        "delta": -11.0,
-        "arrow": "▼"
+        "dir": "up",
+        "delta": 5.0,
+        "arrow": "▲"
       },
       "exceeds_eu_target": false,
       "exceeds_at_info": false
@@ -90,7 +90,7 @@
       "altitude_m_approx": 570,
       "kind": "tal",
       "region": "Walgau",
-      "akt_1h": 13,
+      "akt_1h": 7,
       "max_1h": 23,
       "max_8h": 19,
       "prev_max_1h": 9,
@@ -107,9 +107,9 @@
         "vs_eu": -101
       },
       "trend": {
-        "dir": "flat",
-        "delta": -1.0,
-        "arrow": "▬"
+        "dir": "down",
+        "delta": -6.0,
+        "arrow": "▼"
       },
       "exceeds_eu_target": false,
       "exceeds_at_info": false
@@ -156,7 +156,7 @@
       "altitude_m_approx": 1015,
       "kind": "hoehe",
       "region": "Bregenzerwald",
-      "akt_1h": 51,
+      "akt_1h": 52,
       "max_1h": 62,
       "max_8h": 67,
       "prev_max_1h": 83,
@@ -174,7 +174,7 @@
       },
       "trend": {
         "dir": "flat",
-        "delta": 0.0,
+        "delta": 1.0,
         "arrow": "▬"
       },
       "exceeds_eu_target": false,
@@ -183,7 +183,6 @@
   ],
   "history": {
     "t": [
-      "2026-12-07T09:00+01:00",
       "2026-12-07T10:00+01:00",
       "2026-12-07T11:00+01:00",
       "2026-12-07T12:00+01:00",
@@ -252,11 +251,11 @@
       "2026-12-10T06:00+01:00",
       "2026-12-10T07:00+01:00",
       "2026-12-10T08:00+01:00",
-      "2026-12-10T09:00+01:00"
+      "2026-12-10T09:00+01:00",
+      "2026-12-10T10:00+01:00"
     ],
     "akt_1h": {
       "ATVA002": [
-        13.0,
         12.0,
         16.0,
         19.0,
@@ -325,10 +324,10 @@
         30.0,
         31.0,
         28.0,
-        17.0
+        17.0,
+        22.0
       ],
       "ATVA007": [
-        1.0,
         3.0,
         8.0,
         11.0,
@@ -397,10 +396,10 @@
         21.0,
         22.0,
         14.0,
-        13.0
+        13.0,
+        7.0
       ],
       "ATVA009": [
-        4.0,
         9.0,
         14.0,
         17.0,
@@ -469,10 +468,10 @@
         20.0,
         21.0,
         12.0,
+        12.0,
         12.0
       ],
       "ATVA008": [
-        11.0,
         15.0,
         33.0,
         46.0,
@@ -541,12 +540,12 @@
         null,
         53.0,
         51.0,
-        51.0
+        51.0,
+        52.0
       ]
     },
     "max_8h": {
       "ATVA002": [
-        15,
         15,
         15,
         15,
@@ -615,10 +614,10 @@
         29,
         29,
         30,
+        30,
         30
       ],
       "ATVA007": [
-        2,
         2,
         2,
         3,
@@ -687,10 +686,10 @@
         15,
         18,
         19,
+        19,
         19
       ],
       "ATVA009": [
-        16,
         16,
         16,
         16,
@@ -759,10 +758,10 @@
         19,
         20,
         20,
+        20,
         20
       ],
       "ATVA008": [
-        11,
         11,
         14,
         19,
@@ -831,6 +830,7 @@
         67,
         67,
         67,
+        67,
         67
       ]
     },
@@ -857,7 +857,7 @@
         11.0,
         12.0,
         13.0,
-        11.5,
+        12.0,
         15.0,
         17.5,
         18.0,
@@ -908,8 +908,8 @@
         20.0,
         20.0,
         11.5,
-        12.0,
-        19.0,
+        10.5,
+        16.0,
         20.0,
         23.0,
         28.0,
@@ -934,8 +934,8 @@
         57.0,
         53.0,
         57.5,
-        51.0,
-        62.0,
+        50.5,
+        56.0,
         63.5,
         48.0,
         51.0,
