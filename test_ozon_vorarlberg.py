@@ -18,6 +18,9 @@ import ozon_vorarlberg as oz
 HERE = Path(__file__).parent
 LIVE = HERE / "fixtures" / "tab1O3_live.htm"
 MINIMAL = HERE / "fixtures" / "tab1O3_minimal.htm"
+# Real dump from 2026-12-13: Wald am Arlberg (ATVA009) had stopped reporting
+# and its row was simply absent; the rest of the page was unchanged.
+STATION_MISSING = HERE / "fixtures" / "tab1O3_station_missing.htm"
 
 
 def read(p: Path) -> str:
@@ -112,6 +115,54 @@ class TestParseMinimal(unittest.TestCase):
         self.assertNotIn("Schwellwerte", [r.station for r in self.page.readings])
 
 
+class TestStationMissing(unittest.TestCase):
+    """A station that stops reporting drops out of the table. That is an
+    outage at one site, not a changed layout, and must not stop the others
+    from being published."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.page = oz.parse_html(read(STATION_MISSING))
+
+    def test_other_stations_are_read(self):
+        by_id = {r.id: r for r in self.page.readings}
+        self.assertEqual(by_id["ATVA007"].akt_1h, 35)
+        self.assertEqual(by_id["ATVA002"].akt_1h, 60)
+        self.assertEqual(by_id["ATVA008"].akt_1h, 88)
+
+    def test_missing_station_is_kept_without_values(self):
+        self.assertEqual([r.id for r in self.page.readings], oz.STATION_ORDER)
+        wald = next(r for r in self.page.readings if r.id == "ATVA009")
+        self.assertEqual(wald.station, "Wald am Arlberg")
+        self.assertIsNone(wald.akt_1h)
+        self.assertIsNone(wald.max_8h)
+
+    def test_colour_slots_do_not_shift(self):
+        rec = oz.build_record(self.page, [])
+        slots = {s["id"]: s["slot"] for s in rec["stations"]}
+        self.assertEqual(slots, {sid: i + 1 for i, sid in enumerate(oz.STATION_ORDER)})
+
+    def test_missing_station_is_flagged_in_the_record(self):
+        rec = oz.build_record(self.page, [])
+        reporting = {s["id"]: s["reporting"] for s in rec["stations"]}
+        self.assertFalse(reporting["ATVA009"])
+        self.assertTrue(reporting["ATVA008"])
+        self.assertEqual(rec["stations"][2]["training"]["status"], "unknown")
+
+    def test_no_trend_from_stale_values(self):
+        # Yesterday's log still holds values for the silent station; a trend
+        # arrow beside an empty current value would describe the past.
+        entries = [{"source_time": f"2026-12-12T{h:02d}:00+01:00",
+                    "stations": {"ATVA009": {"akt_1h": 40 + 10 * h}}}
+                   for h in (21, 22, 23)]
+        rec = oz.build_record(self.page, entries)
+        wald = next(s for s in rec["stations"] if s["id"] == "ATVA009")
+        self.assertIsNone(wald["trend"]["delta"])
+
+    def test_live_fixture_has_nothing_missing(self):
+        self.assertEqual(oz.parse_html(read(LIVE)).missing, [])
+
+
 class TestLayoutGuard(unittest.TestCase):
     def test_strict_raises_when_stations_vanish(self):
         with self.assertRaises(oz.LayoutError):
@@ -126,6 +177,10 @@ class TestLayoutGuard(unittest.TestCase):
             self.skipTest("fixture whitespace does not match the pattern")
         with self.assertRaises(oz.LayoutError):
             oz.parse_html(html, strict=True)
+
+    def test_strict_accepts_a_single_station_gone_quiet(self):
+        page = oz.parse_html(read(STATION_MISSING), strict=True)
+        self.assertEqual(page.missing, ["ATVA009"])
 
     def test_non_strict_is_tolerant(self):
         page = oz.parse_html("<html><body><table><tr><td>nix</td></tr></table>"

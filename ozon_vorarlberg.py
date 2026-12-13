@@ -192,6 +192,9 @@ class Page:
     source_time_raw: Optional[str]
     readings: list[Reading] = field(default_factory=list)
     thresholds_on_page: list[Optional[int]] = field(default_factory=list)
+    # Known stations absent from the table. A station that stops reporting
+    # drops out of the page entirely; it is kept as a reading without values.
+    missing: list[str] = field(default_factory=list)
 
 
 _NUM = re.compile(r"-?\d+")
@@ -309,6 +312,16 @@ def parse_html(html: str, strict: bool = False) -> Page:
             )
         )
 
+    # Keep every known station, with empty values for one that is absent.
+    # Only once something was recognised at all: an empty result is a layout
+    # problem and must stay empty for the guard below.
+    if page.readings:
+        page.missing = [sid for sid in STATION_ORDER if sid not in seen]
+        for sid in page.missing:
+            meta = STATIONS[sid]
+            page.readings.append(Reading(sid, meta["name"], meta["short"],
+                                         None, None, None, None, None))
+
     page.readings.sort(
         key=lambda r: STATION_ORDER.index(r.id) if r.id in STATION_ORDER else 99
     )
@@ -323,12 +336,13 @@ def _check_layout(page: Page) -> None:
 
     A hard error beats silently misassigned columns.
     """
+    # A single absent station is an outage at that site, not a new layout:
+    # its row simply disappears. On 2026-12-13 Wald am Arlberg stopped
+    # reporting and the old rule here blocked the other three for hours.
+    # Only when no known station is left is the table itself in doubt.
     problems = []
-    if not page.readings:
+    if len(page.missing) >= len(STATION_ORDER) or not page.readings:
         problems.append("no station row recognised")
-    missing = set(STATION_ORDER) - {r.id for r in page.readings}
-    if missing:
-        problems.append(f"stations missing: {sorted(missing)}")
     if page.source_time is None:
         problems.append("no timestamp found in the heading")
     got = page.thresholds_on_page
@@ -787,7 +801,11 @@ def build_record(page: Page, entries: list[dict], demo: bool = False,
             "station": r.station,
             "short": r.short,
             "chart_label": meta.get("chart", r.short),
-            "slot": idx + 1,                    # fixed colour slot in the dashboard
+            # Fixed colour slot in the dashboard, tied to the station rather
+            # than its position, so a station dropping out shifts no colours.
+            "slot": (STATION_ORDER.index(r.id) + 1 if r.id in STATION_ORDER
+                     else idx + 1),
+            "reporting": r.id not in page.missing,
             "altitude_m_approx": meta.get("altitude_m_approx"),
             "kind": meta.get("kind"),
             "region": meta.get("region"),
@@ -798,7 +816,9 @@ def build_record(page: Page, entries: list[dict], demo: bool = False,
             "prev_max_8h": r.prev_max_8h,
             "training": tl,
             "day": day_assessment(r.max_8h),
-            "trend": trend_for(past),
+            # No current value, no trend: the log's last values are stale.
+            "trend": (trend_for(past) if r.akt_1h is not None
+                      else trend_for([])),
             "exceeds_eu_target": (r.max_8h is not None
                                   and r.max_8h >= EU_TARGET_8H),
             "exceeds_at_info": (any_1h is not None and any_1h >= AT_INFO_1H),
@@ -1030,6 +1050,9 @@ def main(argv: Optional[list[str]] = None) -> int:
                 print("No station recognised — source layout changed?",
                       file=sys.stderr)
                 return 2
+            if page.missing:
+                print(f"WARNING: not on the page, published without values: "
+                      f"{', '.join(page.missing)}", file=sys.stderr)
 
             if args.log:
                 added = append_history(args.history, page)

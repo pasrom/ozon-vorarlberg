@@ -522,6 +522,13 @@ Both colour schemes are chosen independently, not auto-inverted.
   IDs are read from the detail links (`statATVA007.htm` → `ATVA007`), which is
   more stable than name matching; if the links disappear the name serves as a
   fallback. `--strict` reports when both break.
+- **A station that stops reporting disappears from the table.** Its row is
+  simply gone; the rest of the page is unchanged. That is an outage at one
+  site, not a layout change: the station is published without values (tile
+  shows "–" and "no data", colour slot unchanged) and the others go out as
+  usual. `--strict` only fails when no known station is left. Until
+  2026-12-13 a missing station counted as a layout change, and Wald am
+  Arlberg going quiet stopped all four from being published for half a day.
 - **The parser stumbled on nested tables.** The page wraps the values table in
   a layout table, so the outer `<tr>` also carries the first station link and
   was read as a data row — Bludenz came out as `akt=None, max_1h=14` while the
