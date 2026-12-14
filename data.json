@@ -2,9 +2,9 @@
   "schema": 2,
   "demo": false,
   "source": "https://www.vorarlberg-luft.at/tab1O3.htm",
-  "source_time": "2026-12-14T10:00+01:00",
-  "source_time_raw": "14.12.2026 10:00",
-  "fetched_utc": "2026-12-14T09:27:06+00:00",
+  "source_time": "2026-12-14T11:00+01:00",
+  "source_time_raw": "14.12.2026 11:00",
+  "fetched_utc": "2026-12-14T10:27:01+00:00",
   "timezone": "Europe/Vienna",
   "thresholds": {
     "who_short_8h": 100,
@@ -41,9 +41,9 @@
   "summary": {
     "overall_training_status": "good",
     "cleanest": "Bludenz",
-    "cleanest_value": 3,
+    "cleanest_value": 10,
     "worst": "Sulzberg",
-    "worst_value": 71,
+    "worst_value": 69,
     "any_info_threshold": false,
     "eu_target_exceeded_at": []
   },
@@ -58,7 +58,7 @@
       "altitude_m_approx": 404,
       "kind": "tal",
       "region": "Rheintal",
-      "akt_1h": 28,
+      "akt_1h": 30,
       "max_1h": 50,
       "max_8h": 45,
       "prev_max_1h": 64,
@@ -76,7 +76,7 @@
       },
       "trend": {
         "dir": "flat",
-        "delta": -2.0,
+        "delta": 2.0,
         "arrow": "▬"
       },
       "exceeds_eu_target": false,
@@ -92,7 +92,7 @@
       "altitude_m_approx": 570,
       "kind": "tal",
       "region": "Walgau",
-      "akt_1h": 3,
+      "akt_1h": 10,
       "max_1h": 42,
       "max_8h": 28,
       "prev_max_1h": 77,
@@ -109,9 +109,9 @@
         "vs_eu": -92
       },
       "trend": {
-        "dir": "flat",
-        "delta": -2.0,
-        "arrow": "▬"
+        "dir": "up",
+        "delta": 7.0,
+        "arrow": "▲"
       },
       "exceeds_eu_target": false,
       "exceeds_at_info": false
@@ -160,7 +160,7 @@
       "altitude_m_approx": 1015,
       "kind": "hoehe",
       "region": "Bregenzerwald",
-      "akt_1h": 71,
+      "akt_1h": 69,
       "max_1h": 76,
       "max_8h": 74,
       "prev_max_1h": 91,
@@ -242,7 +242,8 @@
       "2026-12-14T07:00+01:00",
       "2026-12-14T08:00+01:00",
       "2026-12-14T09:00+01:00",
-      "2026-12-14T10:00+01:00"
+      "2026-12-14T10:00+01:00",
+      "2026-12-14T11:00+01:00"
     ],
     "akt_1h": {
       "ATVA002": [
@@ -301,7 +302,8 @@
         40.0,
         31.0,
         30.0,
-        28.0
+        28.0,
+        30.0
       ],
       "ATVA007": [
         60.0,
@@ -359,7 +361,8 @@
         26.0,
         17.0,
         5.0,
-        3.0
+        3.0,
+        10.0
       ],
       "ATVA009": [
         69.0,
@@ -396,6 +399,7 @@
         43.0,
         53.0,
         55.0,
+        null,
         null,
         null,
         null,
@@ -475,7 +479,8 @@
         73.0,
         75.0,
         73.0,
-        71.0
+        71.0,
+        69.0
       ]
     },
     "max_8h": {
@@ -526,6 +531,7 @@
         61,
         61,
         61,
+        45,
         45,
         45,
         45,
@@ -593,6 +599,7 @@
         26,
         28,
         28,
+        28,
         28
       ],
       "ATVA009": [
@@ -630,6 +637,7 @@
         69,
         69,
         69,
+        null,
         null,
         null,
         null,
@@ -709,14 +717,15 @@
         74,
         74,
         74,
+        74,
         74
       ]
     },
-    "points": 56,
-    "span_hours": 69,
+    "points": 57,
+    "span_hours": 70,
     "sources": {
       "archive": 0,
-      "log": 195,
+      "log": 198,
       "archive_until": "2026-12-03T21:00+01:00"
     }
   },
@@ -735,8 +744,8 @@
         45.0,
         49.0,
         39.5,
-        28.0,
-        29.5,
+        28.5,
+        30.0,
         45.0,
         59.5,
         59.5,
@@ -761,8 +770,8 @@
         26.0,
         17.0,
         17.5,
-        7.0,
-        22.0,
+        10.0,
+        10.0,
         41.0,
         49.0,
         49.0,
@@ -787,7 +796,7 @@
         51.0,
         48.5,
         35.0,
-        18.0,
+        24.0,
         24.0,
         30.0,
         45.0,
@@ -813,8 +822,8 @@
         73.0,
         75.0,
         71.5,
-        66.0,
-        61.0,
+        68.5,
+        69.0,
         75.0,
         77.0,
         74.5,
@@ -832,7 +841,7 @@
     "best_window": {
       "from_hour": 9,
       "to_hour": 12,
-      "mean": 29
+      "mean": 30
     }
   },
   "archive": {
