@@ -2,9 +2,9 @@
   "schema": 2,
   "demo": false,
   "source": "https://www.vorarlberg-luft.at/tab1O3.htm",
-  "source_time": "2026-12-18T06:00+01:00",
-  "source_time_raw": "18.12.2026 06:00",
-  "fetched_utc": "2026-12-18T05:27:06+00:00",
+  "source_time": "2026-12-18T07:00+01:00",
+  "source_time_raw": "18.12.2026 07:00",
+  "fetched_utc": "2026-12-18T06:27:04+00:00",
   "timezone": "Europe/Vienna",
   "thresholds": {
     "who_short_8h": 100,
@@ -40,10 +40,10 @@
   ],
   "summary": {
     "overall_training_status": "good",
-    "cleanest": "Lustenau",
-    "cleanest_value": 3,
-    "worst": "Wald a. Arlberg",
-    "worst_value": 57,
+    "cleanest": "Bludenz",
+    "cleanest_value": 4,
+    "worst": "Sulzberg",
+    "worst_value": 82,
     "any_info_threshold": false,
     "eu_target_exceeded_at": []
   },
@@ -58,9 +58,9 @@
       "altitude_m_approx": 404,
       "kind": "tal",
       "region": "Rheintal",
-      "akt_1h": 3,
-      "max_1h": 17,
-      "max_8h": 4,
+      "akt_1h": 17,
+      "max_1h": 23,
+      "max_8h": 5,
       "prev_max_1h": 9,
       "prev_max_8h": 5,
       "training": {
@@ -71,13 +71,13 @@
       "day": {
         "status": "good",
         "label": "below WHO guideline",
-        "vs_who": -96,
-        "vs_eu": -116
+        "vs_who": -95,
+        "vs_eu": -115
       },
       "trend": {
-        "dir": "flat",
-        "delta": 0.0,
-        "arrow": "▬"
+        "dir": "up",
+        "delta": 14.0,
+        "arrow": "▲"
       },
       "exceeds_eu_target": false,
       "exceeds_at_info": false
@@ -110,7 +110,7 @@
       },
       "trend": {
         "dir": "flat",
-        "delta": 2.0,
+        "delta": 0.0,
         "arrow": "▬"
       },
       "exceeds_eu_target": false,
@@ -126,7 +126,7 @@
       "altitude_m_approx": 900,
       "kind": "tal",
       "region": "Klostertal",
-      "akt_1h": 57,
+      "akt_1h": 55,
       "max_1h": 64,
       "max_8h": 57,
       "prev_max_1h": 56,
@@ -144,7 +144,7 @@
       },
       "trend": {
         "dir": "flat",
-        "delta": 2.0,
+        "delta": -2.0,
         "arrow": "▬"
       },
       "exceeds_eu_target": false,
@@ -160,15 +160,15 @@
       "altitude_m_approx": 1015,
       "kind": "hoehe",
       "region": "Bregenzerwald",
-      "akt_1h": null,
+      "akt_1h": 82,
       "max_1h": 82,
       "max_8h": 82,
       "prev_max_1h": 91,
       "prev_max_8h": 85,
       "training": {
-        "status": "unknown",
-        "word": "no data",
-        "advice": "Station is not reporting a value right now."
+        "status": "good",
+        "word": "free",
+        "advice": "Full session possible, intervals included."
       },
       "day": {
         "status": "good",
@@ -177,9 +177,9 @@
         "vs_eu": -38
       },
       "trend": {
-        "dir": "unknown",
-        "delta": null,
-        "arrow": "–"
+        "dir": "flat",
+        "delta": 2.0,
+        "arrow": "▬"
       },
       "exceeds_eu_target": false,
       "exceeds_at_info": false
@@ -187,7 +187,6 @@
   ],
   "history": {
     "t": [
-      "2026-12-15T06:00+01:00",
       "2026-12-15T07:00+01:00",
       "2026-12-15T08:00+01:00",
       "2026-12-15T09:00+01:00",
@@ -258,11 +257,11 @@
       "2026-12-18T03:00+01:00",
       "2026-12-18T04:00+01:00",
       "2026-12-18T05:00+01:00",
-      "2026-12-18T06:00+01:00"
+      "2026-12-18T06:00+01:00",
+      "2026-12-18T07:00+01:00"
     ],
     "akt_1h": {
       "ATVA002": [
-        null,
         22.3,
         22.6,
         23.1,
@@ -333,10 +332,10 @@
         1.0,
         3.0,
         null,
-        3.0
+        3.0,
+        17.0
       ],
       "ATVA007": [
-        53.8,
         72.2,
         75.7,
         69.2,
@@ -407,10 +406,10 @@
         1.0,
         2.0,
         null,
+        4.0,
         4.0
       ],
       "ATVA009": [
-        null,
         46.3,
         49.3,
         46.7,
@@ -481,10 +480,10 @@
         61.0,
         55.0,
         null,
-        57.0
+        57.0,
+        55.0
       ],
       "ATVA008": [
-        82.5,
         81.6,
         82.6,
         84.6,
@@ -555,12 +554,12 @@
         80.0,
         82.0,
         80.0,
-        null
+        null,
+        82.0
       ]
     },
     "max_8h": {
       "ATVA002": [
-        13,
         16,
         18,
         20,
@@ -631,10 +630,10 @@
         3,
         3,
         3,
-        4
+        4,
+        5
       ],
       "ATVA007": [
-        35,
         42,
         49,
         55,
@@ -705,10 +704,10 @@
         1,
         1,
         1,
+        2,
         2
       ],
       "ATVA009": [
-        62,
         62,
         62,
         62,
@@ -779,10 +778,10 @@
         53,
         55,
         55,
+        57,
         57
       ],
       "ATVA008": [
-        71,
         73,
         75,
         78,
@@ -853,14 +852,15 @@
         82,
         82,
         82,
+        82,
         82
       ]
     },
     "points": 72,
     "span_hours": 72,
     "sources": {
-      "archive": 240,
-      "log": 31,
+      "archive": 238,
+      "log": 35,
       "archive_until": "2026-12-17T20:00+01:00"
     }
   },
@@ -875,8 +875,8 @@
         1.0,
         3.0,
         2.0,
-        4.0,
-        16.5,
+        3.0,
+        17.0,
         13.5,
         13.0,
         5.5,
@@ -902,7 +902,7 @@
         2.0,
         2.0,
         3.5,
-        13.5,
+        4.0,
         9.0,
         3.5,
         3.0,
@@ -928,7 +928,7 @@
         55.0,
         50.0,
         41.0,
-        39.0,
+        42.5,
         34.0,
         31.0,
         29.0,
@@ -954,7 +954,7 @@
         71.0,
         76.0,
         83.0,
-        77.5,
+        82.0,
         79.0,
         79.0,
         75.0,
@@ -1682,8 +1682,8 @@
           "median": 31,
           "p90": 67,
           "max": 86,
-          "today_max_1h": 17,
-          "percentile": 30,
+          "today_max_1h": 23,
+          "percentile": 37,
           "today_from": "live"
         }
       },
